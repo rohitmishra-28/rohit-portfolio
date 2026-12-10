@@ -1,16 +1,36 @@
 {
+  "marker": "All projects",
+  "title": ["Brands I’ve", "*built for.*"],
+  "intro": "Storefronts I’ve built, rebuilt and looked after for brands in India, the UK and Europe.",
+  "seoDescription": "Shopify and ecommerce storefronts Rohit Kumar Mishra has built for brands in India, the UK and Europe, including Grand Seiko, Seiko, Vishal Mega Mart, Hush Puppies and Muck Boot.",
+  "closing": "Have a project like these in mind?",
   "groups": [
     {
       "region": "India",
       "clients": [
         { "name": "Seiko Watches", "sites": [{ "label": "", "href": "https://seikowatches.co.in/" }] },
         { "name": "Grand Seiko", "sites": [{ "label": "", "href": "https://grandseikoboutique.in/" }] },
+        { "name": "Seiko Clocks", "sites": [{ "label": "", "href": "https://www.seikoclocks.in/" }] },
         { "name": "TrueSouth Coffee", "sites": [{ "label": "", "href": "https://truesouth.in/" }] },
         { "name": "Novology", "sites": [{ "label": "", "href": "https://www.novology.com/" }] },
         { "name": "Vishal Mega Mart", "sites": [{ "label": "", "href": "https://www.vishalmegamart.com/" }] },
-        { "name": "Infinitea", "sites": [{ "label": "", "href": "" }] },
-        { "name": "Alba Watches", "sites": [{ "label": "", "href": "" }] },
-        { "name": "Adelite", "sites": [{ "label": "", "href": "" }] }
+        { "name": "Infinitea", "sites": [{ "label": "", "href": "https://infiniteaoriginals.com/" }] },
+        { "name": "Alba Watches", "sites": [{ "label": "", "href": "https://alba-watches.co.in/" }] },
+        { "name": "Adeelite", "sites": [{ "label": "", "href": "https://www.adeelite.com/" }] },
+        { "name": "Tarinika", "sites": [{ "label": "", "href": "https://www.tarinika.in/" }] },
+        { "name": "Paksha", "sites": [{ "label": "", "href": "https://paksha.in/" }] },
+        { "name": "Simply Sofas", "sites": [{ "label": "", "href": "https://www.simplysofas.in/" }] },
+        {
+          "name": "The Littlearth Group",
+          "sites": [
+            { "label": "", "href": "https://www.littlearth.in/" },
+            { "label": "Cintacor Island Resort", "href": "https://www.littlearth.in/cintacor-island-resort/" },
+            { "label": "The Mangifera", "href": "https://www.littlearth.in/the-mangifera/" },
+            { "label": "Sherlock", "href": "https://www.littlearth.in/sherlock/" },
+            { "label": "Destiny – The Farm Resort", "href": "https://www.littlearth.in/destiny-the-farm-resort/" },
+            { "label": "King’s Cliff", "href": "https://www.littlearth.in/kings-cliff/" }
+          ]
+        }
       ]
     },
     {
@@ -25,7 +45,7 @@
             { "label": "DE", "href": "https://muckbootcompany.de/" }
           ]
         },
-        { "name": "CAT Footwear", "sites": [{ "label": "", "href": "https://catfootwear.co.uk/" }] },
+        { "name": "Caterpillar UK", "sites": [{ "label": "", "href": "https://www.shopcaterpillar.co.uk/" }] },
         { "name": "Base London", "sites": [{ "label": "", "href": "https://baselondon.com/" }] },
         { "name": "Timberland PRO", "sites": [{ "label": "", "href": "https://timberlandpro.co.uk/" }] },
         { "name": "Frye", "sites": [{ "label": "", "href": "https://fryeboots.co.uk/" }] },

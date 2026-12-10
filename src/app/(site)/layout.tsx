@@ -2,45 +2,16 @@ import { asset } from "@/lib/base-path";
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { MotionRoot } from "@/components/MotionRoot";
-import { SiteFooter } from "@/components/SiteFooter";
-import { SiteHeader } from "@/components/SiteHeader";
 import { content, siteUrl } from "@/content";
+import { pageMetadata } from "@/content/metadata";
 import { manrope, yatraOne } from "@/lib/fonts";
 import "../globals.css";
 
 const { site } = content;
-const title = site.seoTitle;
-
-// Share card: the homepage banner (site settings, 1200×630). Link
-// previews (WhatsApp, LinkedIn, X…) need absolute URLs, so the card and
-// canonical are only emitted when the site URL is known. URLs are built in
-// full because the site may live under a sub-path.
-const shareImage = siteUrl && {
-  url: `${siteUrl}${site.shareImage}`,
-  width: 1200,
-  height: 630,
-  alt: site.shareImageAlt,
-};
 
 export const metadata: Metadata = {
   ...(siteUrl && { metadataBase: new URL(siteUrl) }),
-  title,
-  description: site.seoDescription,
-  ...(siteUrl && { alternates: { canonical: `${siteUrl}/` } }),
-  openGraph: {
-    type: "website",
-    siteName: site.fullName,
-    title,
-    description: site.seoDescription,
-    ...(siteUrl && { url: `${siteUrl}/` }),
-    ...(shareImage && { images: [shareImage] }),
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description: site.seoDescription,
-    ...(shareImage && { images: [shareImage.url] }),
-  },
+  ...pageMetadata({ path: "/", title: site.seoTitle, description: site.seoDescription }),
   // Brand icons from the Figma logo system (171:2). favicon.ico (16/32/48,
   // dark tile) comes from src/app/favicon.ico via the file convention.
   icons: {
@@ -71,9 +42,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a href="#main" className="skip-link">
           Skip to content
         </a>
-        <SiteHeader name={site.name} nav={site.nav} />
-        <main id="main">{children}</main>
-        <SiteFooter content={content.footer} site={site} projects={content.work.projects} />
+        {/* Header, <main> and footer come from each page's SiteChrome. */}
+        {children}
         {/* Recruiter chat widget (vanilla JS, public/chat-widget.js): loads in idle time so it stays off the critical path. */}
         <Script src={asset("/chat-widget.js")} strategy="lazyOnload" />
       </body>

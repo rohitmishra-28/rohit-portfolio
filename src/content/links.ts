@@ -11,6 +11,10 @@ export type ResolvedLink = {
   resume: boolean;
 };
 
+/** Homepage section links ("#work") from another page: prefixed with the
+ * homepage path so they leave the current page. On the homepage `home` is "". */
+export const sectionHref = (href: string, home: string) => (href.startsWith("#") ? `${home}${href}` : href);
+
 export const mailtoHref = (site: SiteContent) =>
   `mailto:${site.email}?subject=${encodeURIComponent(site.emailSubject)}`;
 

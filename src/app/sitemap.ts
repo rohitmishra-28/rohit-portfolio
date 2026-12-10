@@ -8,5 +8,9 @@ export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   if (!siteUrl) return [];
-  return [{ url: `${siteUrl}/`, lastModified: new Date(), changeFrequency: "monthly", priority: 1 }];
+  const lastModified = new Date();
+  return [
+    { url: `${siteUrl}/`, lastModified, changeFrequency: "monthly", priority: 1 },
+    { url: `${siteUrl}/projects`, lastModified, changeFrequency: "monthly", priority: 0.8 },
+  ];
 }

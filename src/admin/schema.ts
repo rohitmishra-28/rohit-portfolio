@@ -548,8 +548,19 @@ export const sections: SectionDef[] = [
     group: "content",
     cards: [
       {
+        title: "Page",
+        description: "The all-projects page (/projects), linked from “View all projects”.",
+        fields: [
+          { type: "text", key: "marker", label: "Eyebrow" },
+          { type: "lines", key: "title", label: "Title", help: ACCENT, min: 1, max: 3 },
+          { type: "text", key: "intro", label: "Introduction", multiline: true },
+          { type: "text", key: "closing", label: "Closing line", help: "Above the email and résumé buttons at the end of the page." },
+          { type: "text", key: "seoDescription", label: "Search description", multiline: true, help: "Shown under the page title in Google results and share previews." },
+        ],
+      },
+      {
         title: "Clients by market",
-        description: "Not shown on the site yet. The upcoming all-projects page will list these.",
+        description: "Listed on the all-projects page. Brands without a URL are shown by name only.",
         fields: [
           {
             type: "list",
@@ -578,7 +589,7 @@ export const sections: SectionDef[] = [
                     min: 1,
                     blank: () => ({ label: "", href: "" }),
                     fields: [
-                      { type: "text", key: "label", label: "Region label", optional: true, help: "Only for brands with several stores, e.g. UK." },
+                      { type: "text", key: "label", label: "Region label", optional: true, help: "Only for brands with several stores: a market (UK), or a property name for a page on the brand’s site, which then shows instead of the URL." },
                       { type: "link", key: "href", label: "URL", optional: true, help: "Leave empty until the URL is confirmed." },
                     ],
                   },

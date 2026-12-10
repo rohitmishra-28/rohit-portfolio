@@ -179,6 +179,17 @@
     transform: translateY(1px);
   }
 
+  /* Off the homepage there's no illustration: ink links on parchment. */
+  .header[data-plain] .links a {
+    color: var(--color-ink);
+    text-shadow: none;
+  }
+
+  .header[data-plain] .links a:hover {
+    color: var(--color-burnt-sienna);
+    text-decoration-color: currentColor;
+  }
+
   /* Compact bar: ink links on ivory, aligned to the page gutter. */
   .header[data-compact="true"] {
     padding: 10px max(72px, calc((100% - 1440px) / 2 + 72px));

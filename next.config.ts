@@ -13,6 +13,11 @@ const nextConfig: NextConfig = {
     // generated ahead of time and served from public/images.
     unoptimized: true,
   },
+  experimental: {
+    // src/app/global-not-found.tsx: the site, CMS and preview have separate
+    // root layouts, so a 404 can't be rendered inside any one of them.
+    globalNotFound: true,
+  },
 };
 
 export default nextConfig;

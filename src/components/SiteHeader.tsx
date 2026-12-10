@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useState } from "react";
+import { sectionHref } from "@/content/links";
 import type { Cta } from "@/content/types";
 import { Logo, Monogram } from "./Logo";
 import styles from "./SiteHeader.module.css";
@@ -16,7 +17,7 @@ const DIRECTION_THRESHOLD = 6;
  *   you scroll down, so it never sits over the pinned sections while they
  *   play. It also shows whenever it holds keyboard focus or the menu is open.
  */
-export function SiteHeader({ name, nav }: { name: string; nav: Cta[] }) {
+export function SiteHeader({ name, nav, home = "" }: { name: string; nav: Cta[]; home?: string }) {
   const [open, setOpen] = useState(false);
   const [compact, setCompact] = useState(false);
   const [shown, setShown] = useState(false);
@@ -58,13 +59,15 @@ export function SiteHeader({ name, nav }: { name: string; nav: Cta[] }) {
     <header
       className={styles.header}
       data-compact={compact}
+      // Other pages have no hero illustration behind the links.
+      data-plain={home !== "" || undefined}
       data-shown={shown || open || focused}
       onFocus={() => setFocused(true)}
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocused(false);
       }}
     >
-      <a href="#top" className={styles.brand} aria-label={`${name} — back to top`}>
+      <a href={sectionHref("#top", home)} className={styles.brand} aria-label={`${name} — back to top`}>
         <Logo name={name} className={styles.logo} />
         <Monogram className={styles.monogram} />
       </a>
@@ -80,18 +83,18 @@ export function SiteHeader({ name, nav }: { name: string; nav: Cta[] }) {
         <span className="visually-hidden">{open ? "Close menu" : "Open menu"}</span>
       </button>
 
-      {/* data-over-art: on desktop the links sit on the hero illustration. */}
+      {/* data-over-art: on the homepage's desktop the links sit on the hero illustration. */}
       <nav
         aria-label="Primary"
         id={menuId}
         className={styles.nav}
         data-open={open}
-        data-over-art
+        data-over-art={home === "" || undefined}
       >
         <ul className={styles.links}>
           {nav.map((link, i) => (
             <li key={i}>
-              <a href={link.href} onClick={() => setOpen(false)}>
+              <a href={sectionHref(link.href, home)} onClick={() => setOpen(false)}>
                 {link.label}
               </a>
             </li>

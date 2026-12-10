@@ -5,7 +5,7 @@
   "homeLabel": "Home",
   "workHeading": "Featured work",
   "viewAllLabel": "View all projects",
-  "viewAllHref": "#work",
+  "viewAllHref": "/projects",
   "resourcesHeading": "Resources",
   "resources": [
     { "label": "Download résumé", "href": "site:resume" },

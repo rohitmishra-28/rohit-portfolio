@@ -202,6 +202,14 @@ export type FooterContent = {
 /** Every brand Rohit has built for, by market. Not rendered yet: kept for
  * the upcoming all-projects page. Empty href = URL still to come. */
 export type ClientsContent = {
+  marker: string;
+  /** Title lines; *asterisks* mark accent words. */
+  title: string[];
+  intro: string;
+  /** Meta description for search results and share previews. */
+  seoDescription: string;
+  /** Line above the email and résumé buttons at the end of the page. */
+  closing: string;
   groups: {
     region: string;
     clients: { name: string; sites: { label: string; href: string }[] }[];
