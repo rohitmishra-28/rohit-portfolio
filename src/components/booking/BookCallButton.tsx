@@ -35,6 +35,10 @@ const visitorZone = () => {
 const dayKey = (iso: string) => new Date(iso).toLocaleDateString("en-CA"); // YYYY-MM-DD, visitor's zone
 const formatDay = (iso: string, long = false) =>
   new Date(iso).toLocaleDateString(undefined, long ? { weekday: "long", day: "numeric", month: "long" } : { weekday: "short", day: "numeric", month: "short" });
+/** Marks a sideways-scrolling row that has more to its right (for the edge fade). */
+const markOverflow = (el: HTMLElement | null) => {
+  if (el) el.dataset.more = String(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+};
 const formatTime = (iso: string) => new Date(iso).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
 
 export function BookCallButton({ api, label, email, className, dataAnim, children }: Props) {
@@ -188,7 +192,13 @@ export function BookCallButton({ api, label, email, className, dataAnim, childre
                 <p className={styles.lede}>
                   A quick call on Google Meet to get to know each other and talk about what you need.
                 </p>
-                <div className={styles.days} role="group" aria-label="Day">
+                <div
+                  className={styles.days}
+                  role="group"
+                  aria-label="Day"
+                  ref={markOverflow}
+                  onScroll={(event) => markOverflow(event.currentTarget)}
+                >
                   {days.map((key) => {
                     const first = new Date(slots.find((s) => dayKey(s) === key)!);
                     return (
@@ -273,11 +283,6 @@ export function BookCallButton({ api, label, email, className, dataAnim, childre
                   with you.
                 </p>
                 <div className={styles.row}>
-                  {step.booked.meetLink && (
-                    <a className={styles.secondary} href={step.booked.meetLink} target="_blank" rel="noreferrer">
-                      Meet link
-                    </a>
-                  )}
                   <button type="button" className={styles.primary} onClick={close}>
                     Done
                   </button>

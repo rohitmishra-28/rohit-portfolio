@@ -137,15 +137,29 @@
   background: rgb(198 91 50 / 0.1);
 }
 
-/* Days: a scrollable row of date chips. */
+/* Days: a row of date chips, inside the same margins as everything else.
+   It scrolls sideways without a scrollbar; the fade on the right edge shows
+   there are more days. */
 .days {
   display: flex;
   gap: 8px;
-  margin-inline: -24px;
-  padding: 2px 24px 6px;
+  padding: 2px 0;
   overflow-x: auto;
   scroll-snap-type: x proximity;
-  scrollbar-width: thin;
+  scrollbar-width: none;
+}
+
+.days[data-more="true"] {
+  mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
+}
+
+.days::-webkit-scrollbar {
+  display: none;
+}
+
+.days:focus-visible {
+  outline: 2px solid var(--color-forest);
+  outline-offset: 2px;
 }
 
 .day,
@@ -362,10 +376,5 @@ textarea.input {
 
   .body {
     padding: 24px 32px 32px;
-  }
-
-  .days {
-    margin-inline: -32px;
-    padding-inline: 32px;
   }
 }
