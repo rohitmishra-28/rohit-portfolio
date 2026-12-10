@@ -5,7 +5,7 @@ import { content, siteUrl } from "@/content";
 // homepage, so it never drifts from what the site says.
 export const dynamic = "force-static";
 
-const { site, journey, work, expertise } = content;
+const { site, journey, work, expertise, clients } = content;
 const abs = (path: string) => (siteUrl ? `${siteUrl}${path}` : path);
 const list = (value: string) => value.split(",").map((s) => s.trim()).filter(Boolean);
 
@@ -21,6 +21,7 @@ export function GET() {
     "## Links",
     "",
     `- [Portfolio](${abs("/")}): homepage with work, career journey, expertise and contact`,
+    `- [All projects](${abs("/projects")}): every brand worked with, by market`,
     `- [Résumé (PDF)](${abs(site.resume)})`,
     `- [LinkedIn](${site.linkedin})`,
     `- [GitHub](${site.github})`,
@@ -32,8 +33,20 @@ export function GET() {
     "",
     "## Selected work",
     "",
-    ...work.projects.map((p) => `- ${p.href ? `[${p.name}](${p.href})` : p.name}: ${p.title}. ${p.stack}.`),
+    ...work.projects.map((p) => `- ${p.href ? `[${p.name}](${p.href})` : p.name}: ${p.title}. ${p.focus}. ${p.stack}.`),
     "",
+    "## Clients",
+    "",
+    ...clients.groups.flatMap((g) => [
+      `### ${g.region}`,
+      "",
+      ...g.clients.map((c) => {
+        const sites = c.sites.filter((s) => s.href.trim());
+        const links = sites.map((s) => (s.label ? `${s.label}: ${s.href}` : s.href)).join(", ");
+        return `- ${c.name}${links ? ` (${links})` : ""}`;
+      }),
+      "",
+    ]),
     "## Expertise",
     "",
     ...expertise.cards.map((c) => `- ${c.title}: ${c.skills}`),
