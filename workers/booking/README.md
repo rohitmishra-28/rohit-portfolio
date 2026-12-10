@@ -33,22 +33,10 @@ calendar before it's created.
      would break booking every week. You don't need Google's verification: you
      are the only person who signs in, and you'll click past the "unverified
      app" warning once.
-4. **Clients → Create client**: type **Desktop app**, any name. Copy the
-   **Client ID** and **Client secret**.
+4. **Clients → Create client**: type **Desktop app**, any name, then
+   **Download JSON**. Keep the file private and delete it after step 3.
 
-### 2. Get a refresh token
-
-From this folder (`workers/booking`):
-
-```powershell
-node scripts/get-refresh-token.mjs YOUR_CLIENT_ID YOUR_CLIENT_SECRET
-```
-
-Open the link it prints, sign in, and allow access. On "Google hasn't verified
-this app" click **Advanced → Go to Portfolio booking**. The terminal prints the
-refresh token. It only allows seeing when you're busy and creating events.
-
-### 3. Deploy the Worker
+### 2. Deploy the Worker
 
 ```powershell
 npx wrangler login
@@ -58,23 +46,23 @@ npx wrangler login
 npx wrangler deploy
 ```
 
-Then add the three secrets (each command asks you to paste the value):
-
-```powershell
-npx wrangler secret put GOOGLE_CLIENT_ID
-```
-
-```powershell
-npx wrangler secret put GOOGLE_CLIENT_SECRET
-```
-
-```powershell
-npx wrangler secret put GOOGLE_REFRESH_TOKEN
-```
-
 Deploy prints the Worker's address, like
-`https://portfolio-booking.<your-subdomain>.workers.dev`. Open
-`<that address>/slots` in a browser: you should see your open slots as JSON.
+`https://portfolio-booking.<your-subdomain>.workers.dev`.
+
+### 3. Connect your calendar
+
+From this folder (`workers/booking`):
+
+```powershell
+node scripts/setup-google.mjs "$HOME\Downloads\client_secret_<your-client-id>.json"
+```
+
+Open the link it prints and sign in. On "Google hasn't verified this app"
+click **Advanced → Go to Portfolio booking**: it's your own app. Allow the two
+permissions (see when you're busy; create events). The script then stores
+`GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` and `GOOGLE_REFRESH_TOKEN` as Worker
+secrets without printing them. Open `<Worker address>/slots`: you should see
+your open slots as JSON.
 
 ### 4. Turn it on in the site
 

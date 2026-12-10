@@ -129,6 +129,15 @@
   margin: 0 0 10px;
 }
 
+.legalLink {
+  color: inherit;
+  text-underline-offset: 2px;
+}
+
+.legalLink:hover {
+  color: var(--color-warm-ivory);
+}
+
 .rule {
   display: none;
 }

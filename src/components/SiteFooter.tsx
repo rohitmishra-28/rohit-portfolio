@@ -118,7 +118,13 @@ export function SiteFooter({ content, site, projects, home = "" }: Props) {
           <span data-anim="rule" className={styles.rule} aria-hidden="true">
             <span className={styles.ruleGlyph}>♧</span>
           </span>
-          <p data-anim="legal">{content.copyright}</p>
+          <p data-anim="legal">
+            {content.copyright}
+            <span aria-hidden="true"> · </span>
+            <a href={resolveLink("/privacy", site).href} className={styles.legalLink}>
+              Privacy
+            </a>
+          </p>
           <p data-anim="legal">{content.credit}</p>
         </div>
       </div>
