@@ -77,7 +77,7 @@ export function SiteFooter({ content, site, projects, home = "" }: Props) {
                   )}
                 </li>
               ))}
-              <li className={styles.desktopOnly}>
+              <li>
                 <a
                   href={viewAll.href}
                   {...(viewAll.external && { target: "_blank", rel: "noreferrer" })}

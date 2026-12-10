@@ -35,6 +35,7 @@
 }
 
 .header {
+  position: relative;
   padding-inline: var(--section-inset);
 }
 
@@ -78,8 +79,59 @@
   display: none;
 }
 
+/*
+ * Mobile: a compact link level with the marker, top right. Placed out of
+ * flow so the heading keeps its height: the pinned card sequence needs the
+ * heading and the tallest card to fit on screen.
+ */
 .cta {
-  display: none;
+  position: absolute;
+  top: -10px;
+  right: var(--section-inset);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--color-warm-ivory);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+/* Arrow after the label on mobile; before it on desktop (Figma 11:85). */
+.cta .circle {
+  order: 1;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--color-terracotta);
+}
+
+.cta .circle svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Narrow phones: the label would run into the marker, so only the arrow
+   shows (44px tap target); screen readers still get the label. */
+@media (max-width: 371px) {
+  .cta {
+    min-width: 44px;
+    justify-content: flex-end;
+  }
+
+  .ctaLabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }
 
 .cards {
@@ -190,6 +242,7 @@
   }
 
   .cta {
+    position: static;
     display: inline-flex;
     flex: none;
     align-items: center;
@@ -199,6 +252,7 @@
     color: var(--color-warm-ivory);
     font-size: 11px;
     font-weight: 500;
+    letter-spacing: 0;
     text-decoration: none;
     text-transform: uppercase;
   }
@@ -208,7 +262,8 @@
     text-underline-offset: 4px;
   }
 
-  .circle {
+  .cta .circle {
+    order: 0;
     display: grid;
     place-items: center;
     width: 46px;
@@ -217,6 +272,11 @@
     background: var(--color-terracotta);
     font-size: 24px;
     transition: transform var(--duration-fast) var(--ease-out);
+  }
+
+  .cta .circle svg {
+    width: 20px;
+    height: 20px;
   }
 
   .cta:hover .circle {

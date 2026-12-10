@@ -62,7 +62,7 @@ export function FeaturedWorkSection({ content, site }: { content: WorkContent; s
             <span className={styles.circle} aria-hidden="true">
               <ArrowIcon size={20} />
             </span>
-            {content.cta.label}
+            <span className={styles.ctaLabel}>{content.cta.label}</span>
           </a>
         </div>
 

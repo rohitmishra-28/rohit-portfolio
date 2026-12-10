@@ -85,10 +85,6 @@
   color: var(--color-warm-ivory);
 }
 
-.list li:has(+ .desktopOnly)::after {
-  content: none;
-}
-
 .list a {
   display: inline-flex;
   align-items: center;
@@ -105,10 +101,6 @@
 
 .column:first-child .list a {
   font-weight: 500;
-}
-
-.desktopOnly {
-  display: none;
 }
 
 .quote {
@@ -232,10 +224,6 @@
   .list a {
     min-height: 25px;
     color: #f5edd9;
-  }
-
-  .desktopOnly {
-    display: block;
   }
 
   .quote {
