@@ -1,0 +1,9 @@
+# Chat assistant (public/chat-widget.js → this Worker → Gemini).
+# Deploy from this folder: `npx wrangler deploy`. The GEMINI_API_KEY secret is
+# set in Cloudflare and survives deploys.
+name = "wandering-union-2c45"
+main = "src/index.js"
+compatibility_date = "2026-11-21"
+
+# Keep anything set in the Cloudflare dashboard (variables) on deploy.
+keep_vars = true

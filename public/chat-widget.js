@@ -242,10 +242,17 @@
   });
 
   // ---------- Messages ----------
+  // Escapes the text, then turns **bold** into <strong> and links/emails into anchors. A full stop
+  // or comma ending a sentence stays outside the link ("…/resume.pdf." links to resume.pdf).
   const linkify = (t) =>
     t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]))
-     .replace(/(https?:\/\/[^\s)]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>')
-     .replace(/([\w.+-]+@[\w-]+\.[\w.]+)/g, '<a href="mailto:$1">$1</a>');
+     .replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>")
+     .replace(/https?:\/\/[^\s)<]+/g, (url) => {
+       const tail = url.match(/[.,;:!?]+$/)?.[0] ?? "";
+       const href = tail ? url.slice(0, -tail.length) : url;
+       return `<a href="${href}" target="_blank" rel="noopener">${href}</a>${tail}`;
+     })
+     .replace(/([\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,})/gi, '<a href="mailto:$1">$1</a>');
 
   const add = (text, who) => {
     const el = document.createElement("div");
