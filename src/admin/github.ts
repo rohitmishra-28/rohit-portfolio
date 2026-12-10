@@ -58,7 +58,8 @@ export const base64ToUtf8 = (b64: string) => {
 export class GitHub {
   private readonly repoPath = `/repos/${cmsConfig.owner}/${cmsConfig.repo}`;
 
-  constructor(private readonly token: string) {}
+  /** Also sent to the booking Worker, which checks it with GitHub before listing bookings. */
+  constructor(readonly token: string) {}
 
   private async request<T>(path: string, init: RequestInit = {}): Promise<T> {
     let res: Response;

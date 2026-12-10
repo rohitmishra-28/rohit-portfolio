@@ -4,6 +4,9 @@
  *   GET  /slots  → open 15-minute slots for the next few weeks
  *   POST /book   → books one: creates the event in Rohit's Google Calendar
  *                  with a Google Meet link and emails the visitor an invite
+ *   GET  /bookings → for the site's admin: intro calls booked through this
+ *                  Worker (last 30 days and upcoming). Needs the admin's GitHub
+ *                  token as a Bearer token, with write access to ADMIN_REPO.
  *
  * The site is static, so this Worker is the only part that talks to Google.
  * It signs in as Rohit with an OAuth refresh token (see ../README.md) and only
@@ -25,6 +28,10 @@ const worker = {
     try {
       if (request.method === "GET" && pathname === "/slots") {
         return json(await listSlots(env), 200, { ...cors, "Cache-Control": "no-store" });
+      }
+      if (request.method === "GET" && pathname === "/bookings") {
+        if (!(await isAdmin(request, env))) return json({ error: "unauthorized" }, 401, cors);
+        return json(await listBookings(env), 200, { ...cors, "Cache-Control": "no-store" });
       }
       if (request.method === "POST" && pathname === "/book") {
         const { status, body } = await book(request, env);
@@ -235,6 +242,87 @@ async function listOwnEvents(env, s, timeMin, timeMax, property) {
   return (data.items ?? []).filter((e) => e.status !== "cancelled");
 }
 
+/* ---------- Admin: bookings list ---------- */
+
+const ADMIN_PAST_DAYS = 30;
+
+/** Intro calls booked through this Worker, oldest first, with what the visitor wrote. */
+async function listBookings(env, now = new Date()) {
+  const s = settings(env);
+  const timeMin = new Date(now.getTime() - ADMIN_PAST_DAYS * 86_400_000);
+  const timeMax = new Date(now.getTime() + (s.horizonDays + 30) * 86_400_000);
+  const params = new URLSearchParams({
+    timeMin: timeMin.toISOString(),
+    timeMax: timeMax.toISOString(),
+    singleEvents: "true",
+    orderBy: "startTime",
+    showDeleted: "true",
+    maxResults: "250",
+    privateExtendedProperty: `source=${SOURCE}`,
+  });
+  const data = await google(env, `/calendars/${encodeURIComponent(s.calendarId)}/events?${params}`);
+  return {
+    timeZone: s.timeZone,
+    bookings: (data.items ?? []).map((event) => {
+      const details = parseDescription(event.description ?? "");
+      const guest = event.attendees?.find((a) => !a.self && !a.organizer) ?? event.attendees?.[0];
+      return {
+        id: event.id,
+        start: event.start?.dateTime ?? event.start?.date ?? null,
+        end: event.end?.dateTime ?? event.end?.date ?? null,
+        cancelled: event.status === "cancelled",
+        name: details.name || guest?.displayName || "",
+        email: event.extendedProperties?.private?.email || details.email || guest?.email || "",
+        company: details.company,
+        topic: details.topic,
+        /** accepted · declined · tentative · needsAction */
+        response: guest?.responseStatus ?? null,
+        meetLink: event.hangoutLink ?? null,
+        calendarLink: event.htmlLink ?? null,
+      };
+    }),
+  };
+}
+
+/** Reads back the fields book() writes into the event description. */
+function parseDescription(text) {
+  const field = (label) => text.match(new RegExp(`^${label}:[ \\t]*(.*)$`, "m"))?.[1]?.trim() ?? "";
+  const topic = text.split(/^What they.d like to discuss:\s*$/m)[1]?.trim() ?? "";
+  return { name: field("Name"), email: field("Email"), company: field("Company / website"), topic };
+}
+
+/* ---------- Admin: sign-in ---------- */
+
+const adminCache = new Map(); // sha256(token) → expiry, per isolate
+
+/**
+ * The admin signs in to the CMS with a GitHub token. Anyone whose token can
+ * push to ADMIN_REPO (the site's repository) may see bookings. Tokens are
+ * checked with GitHub and the result kept for 5 minutes, by hash only.
+ */
+async function isAdmin(request, env) {
+  const token = (request.headers.get("Authorization") ?? "").match(/^Bearer\s+(\S+)$/i)?.[1];
+  const repo = String(env.ADMIN_REPO || "");
+  if (!token || !repo.includes("/")) return false;
+
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(token));
+  const key = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  if ((adminCache.get(key) ?? 0) > Date.now()) return true;
+
+  const res = await fetch(`https://api.github.com/repos/${repo}`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+      Accept: "application/vnd.github+json",
+      "User-Agent": "portfolio-booking-worker",
+    },
+  });
+  if (!res.ok) return false;
+  const data = await res.json();
+  if (data.permissions?.push !== true) return false;
+  adminCache.set(key, Date.now() + 5 * 60_000);
+  return true;
+}
+
 let cachedToken = null; // { value, expires } — lives as long as the isolate
 
 async function accessToken(env) {
@@ -307,7 +395,7 @@ function corsHeaders(request, env) {
   return {
     "Access-Control-Allow-Origin": allowed.includes(origin) ? origin : allowed[0] ?? "",
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type",
+    "Access-Control-Allow-Headers": "Content-Type, Authorization",
     "Access-Control-Max-Age": "86400",
     Vary: "Origin",
   };
@@ -316,4 +404,4 @@ function corsHeaders(request, env) {
 const json = (body, status, headers) =>
   new Response(JSON.stringify(body), { status, headers: { ...headers, "Content-Type": "application/json" } });
 
-export const _test = { candidateSlots, isOpen, zonedToUtc, settings, resetToken: () => (cachedToken = null) };
+export const _test = { parseDescription, listBookings, candidateSlots, isOpen, zonedToUtc, settings, resetToken: () => (cachedToken = null) };

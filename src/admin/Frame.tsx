@@ -106,6 +106,7 @@ export function Frame({ children }: { children: ReactNode }) {
 
         <div className={styles.navScroll}>
           {nav("/admin", "Home", "home")}
+          {nav("/admin/bookings", "Bookings", "calendar")}
           <p className={styles.navHeading}>
             Homepage sections <Icon name="chevronRight" size={12} />
           </p>
@@ -239,6 +240,7 @@ export function Search({ variant, onExpand }: { variant: "sidebar" | "hero"; onE
   const index = useMemo<Result[]>(
     () => [
       { href: "/admin", title: "Home", meta: "Overview and publish status", icon: "home" },
+      { href: "/admin/bookings", title: "Bookings", meta: "Intro calls booked from the site", icon: "calendar" },
       { href: "/admin/media", title: "Media", meta: "Images and uploads", icon: "image" },
       ...sections.flatMap((s) => [
         { href: editorHref(s.id), title: s.title, meta: s.description, icon: s.icon },

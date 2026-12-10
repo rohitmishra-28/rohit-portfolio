@@ -7,6 +7,8 @@ compatibility_date = "2026-12-01"
 [vars]
 # Who may call the API from a browser (comma-separated).
 ALLOWED_ORIGINS = "https://rohitkumarmishra.com,http://localhost:3000"
+# Who may list bookings in /admin: GitHub tokens that can push to this repository.
+ADMIN_REPO = "rohitmishra-28/rohit-portfolio"
 
 # Availability, in TIMEZONE. Visitors see the slots in their own time zone.
 TIMEZONE = "Asia/Kolkata"
