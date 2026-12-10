@@ -17,6 +17,9 @@ const nextConfig: NextConfig = {
     // src/app/global-not-found.tsx: the site, CMS and preview have separate
     // root layouts, so a 404 can't be rendered inside any one of them.
     globalNotFound: true,
+    // Set by `next upgrade --agent=security` (16.4.3 → 16.5.1): `next dev` and
+    // `next build` only remind about security releases. Upgrades nothing itself.
+    agentUpgrade: "security",
   },
 };
 
