@@ -467,7 +467,7 @@ export const sections: SectionDef[] = [
       },
       {
         title: "Text and buttons",
-        description: "The buttons use the email address, résumé and booking page from Settings.",
+        description: "The buttons use the email address, résumé and booking API from Settings.",
         fields: [
           { type: "text", key: "copy", label: "Invitation", multiline: true },
           { type: "text", key: "copyMobile", label: "Mobile invitation", multiline: true, optional: true, help: MOBILE },
@@ -626,7 +626,7 @@ export const sections: SectionDef[] = [
           { type: "text", key: "emailSubject", label: "Email subject", help: "Pre-filled when someone clicks an email link." },
           { type: "link", key: "linkedin", label: "LinkedIn profile" },
           { type: "link", key: "github", label: "GitHub profile" },
-          { type: "link", key: "booking", label: "Intro call booking page", optional: true, help: "Your Google Calendar appointment schedule link. Adds a “Book a 15-min intro call” button to Contact and the all-projects page. Leave empty to hide it." },
+          { type: "text", key: "bookingApi", label: "Intro call booking API", optional: true, help: "The booking Worker’s address (see workers/booking/README.md), without a trailing slash. Adds a “Book a 15-min intro call” button to Contact and the all-projects page; visitors book in a dialog on the site. Leave empty to hide it." },
           { type: "file", key: "resume", label: "Résumé", accept: "application/pdf", kind: "PDF" },
           { type: "text", key: "resumeDownloadName", label: "Résumé download name", help: "File name visitors save it as, e.g. Rohit-Mishra-Resume.pdf." },
         ],

@@ -1,0 +1,22 @@
+# Intro call booking API. Deploy from this folder: `npx wrangler deploy`.
+# Setup (Google credentials and secrets): see README.md here.
+name = "portfolio-booking"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Who may call the API from a browser (comma-separated).
+ALLOWED_ORIGINS = "https://rohitkumarmishra.com,http://localhost:3000"
+
+# Availability, in TIMEZONE. Visitors see the slots in their own time zone.
+TIMEZONE = "Asia/Kolkata"
+WORK_DAYS = "1,2,3,4,5"      # 0 = Sunday … 6 = Saturday
+WORK_HOURS = "13:30-18:30"   # 13:30–18:30 IST is morning to early afternoon in the UK
+SLOT_MINUTES = "15"
+BUFFER_MINUTES = "10"        # kept free before and after every event in your calendar
+MIN_NOTICE_HOURS = "12"
+HORIZON_DAYS = "21"
+MAX_PER_DAY = "4"            # intro calls per day, at most
+
+CALENDAR_ID = "primary"
+OWNER_NAME = "Rohit Kumar Mishra"

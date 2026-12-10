@@ -182,8 +182,10 @@
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 1.2px;
+  font-family: inherit;
   text-decoration: none;
   text-transform: uppercase;
+  cursor: pointer;
   transition:
     background-color var(--duration-fast) var(--ease-out),
     color var(--duration-fast) var(--ease-out);

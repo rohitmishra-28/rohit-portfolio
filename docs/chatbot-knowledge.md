@@ -69,11 +69,12 @@ what to do and not do, and anything you want the bot to know that isn't publishe
 correct its list of projects and clients so the two can't contradict each other. In particular,
 fix the line that places Grand Seiko and Seiko at VML India, if it's there.
 
-While you're there, add this so visitors who want to talk get the booking link (it's in
-`/llms.txt` once a booking page is set under **Settings › Intro call booking page** in the CMS):
+While you're there, add this so visitors who want to talk are pointed to the booking button
+(`/llms.txt` lists it once **Settings › Intro call booking API** is set in the CMS):
 
 > When a visitor asks about hiring Rohit, working with him, his availability or meeting him,
-> offer the "Book a 15-minute intro call" link from the portfolio content, alongside his email.
+> suggest booking a 15-minute intro call with the "Book a 15-min intro call" button in the
+> Contact section (https://rohitkumarmishra.com/#contact), alongside his email.
 
 ## 4. Test it
 

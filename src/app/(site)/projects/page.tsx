@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import { BookCallButton } from "@/components/booking/BookCallButton";
 import { ArrowIcon } from "@/components/ArrowIcon";
 import { SiteChrome } from "@/components/SiteChrome";
 import { content } from "@/content";
@@ -42,7 +43,7 @@ function SiteText({ label, href }: { label: string; href: string }) {
 export default function ProjectsPage() {
   const email = resolveLink("site:email", site);
   const resume = resolveLink("site:resume", site);
-  const booking = site.booking.trim() ? resolveLink("site:booking", site) : null;
+  const bookingApi = site.bookingApi.trim();
   const total = clients.groups.reduce((n, g) => n + g.clients.length, 0);
 
   return (
@@ -107,15 +108,12 @@ export default function ProjectsPage() {
           <h2 id="projects-closing" className={styles.closingTitle}>
             {clients.closing}
           </h2>
-          {booking && <p className={styles.closingNote}>{contact.bookingNote}</p>}
+          {bookingApi && <p className={styles.closingNote}>{contact.bookingNote}</p>}
           <div className={styles.actions}>
-            {booking && (
-              <a href={booking.href} target="_blank" rel="noreferrer" className={styles.primary}>
-                {contact.bookingLabel}
-                <span className="visually-hidden"> (opens Google Calendar in a new tab)</span>
-              </a>
+            {bookingApi && (
+              <BookCallButton api={bookingApi} label={contact.bookingLabel} email={site.email} className={styles.primary} />
             )}
-            <a href={email.href} className={booking ? styles.secondary : styles.primary}>
+            <a href={email.href} className={bookingApi ? styles.secondary : styles.primary}>
               {contact.emailLabel}
             </a>
             <a href={resume.href} download={resume.download} className={styles.secondary}>

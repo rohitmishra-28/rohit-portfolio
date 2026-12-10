@@ -1,6 +1,7 @@
 import { asset } from "@/lib/base-path";
 import { AnimatedSection } from "@/components/AnimatedSection";
 import { LoopVideo } from "@/components/LoopVideo";
+import { BookCallButton } from "@/components/booking/BookCallButton";
 import { mailtoHref, resolveLink } from "@/content/links";
 import { orDesktop } from "@/content/rich";
 import type { ContactContent, SiteContent } from "@/content/types";
@@ -11,7 +12,7 @@ import styles from "./ContactSection.module.css";
 // different headlines and CTA order.
 export function ContactSection({ content, site }: { content: ContactContent; site: SiteContent }) {
   const resume = resolveLink("site:resume", site);
-  const booking = site.booking.trim() ? resolveLink("site:booking", site) : null;
+  const bookingApi = site.bookingApi.trim();
 
   return (
     <AnimatedSection
@@ -61,22 +62,20 @@ export function ContactSection({ content, site }: { content: ContactContent; sit
           </p>
 
           {/* With a booking page, the intro call leads and the others step back. */}
-          <div className={styles.ctas} data-booking={booking ? "" : undefined}>
-            {booking && (
+          <div className={styles.ctas} data-booking={bookingApi ? "" : undefined}>
+            {bookingApi && (
               <>
-                <a
-                  data-anim="action"
-                  href={booking.href}
-                  target="_blank"
-                  rel="noreferrer"
+                <BookCallButton
+                  api={bookingApi}
+                  label={content.bookingLabel}
+                  email={site.email}
+                  dataAnim="action"
                   className={styles.booking}
                 >
-                  {content.bookingLabel}
                   <span className={styles.bookingArrow} aria-hidden="true">
                     →
                   </span>
-                  <span className="visually-hidden"> (opens Google Calendar in a new tab)</span>
-                </a>
+                </BookCallButton>
                 <p data-anim="action" className={styles.bookingNote}>
                   {content.bookingNote}
                 </p>
