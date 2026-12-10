@@ -13,6 +13,11 @@ const nextConfig: NextConfig = {
     // generated ahead of time and served from public/images.
     unoptimized: true,
   },
+  experimental: {
+    // Set by `next upgrade --agent=security` (16.4.3 → 16.5.1): `next dev` and
+    // `next build` only remind about security releases. Upgrades nothing itself.
+    agentUpgrade: "security",
+  },
 };
 
 export default nextConfig;
