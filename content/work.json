@@ -4,29 +4,19 @@
   "title": ["Digital products", "*that create impact.*"],
   "intro": "A selection of projects where I’ve helped brands solve real problems, improve user experience and build better ecommerce journeys.",
   "introMobile": "Selected projects where engineering, brand craft and customer experience meet.",
-  "cta": { "label": "View all projects", "href": "#work" },
+  "cta": { "label": "View all projects", "href": "/projects" },
   "note": "Selected work shaped by each brand’s craft, story, and customer journey.",
   "background": "work-bg",
   "projects": [
     {
-      "name": "Grand Seiko",
-      "title": "Luxury, made online",
-      "stack": "Shopify · Liquid · Theme development",
-      "focus": "Luxury boutique experience",
-      "tags": "Luxury · Shopify",
-      "image": "project-grand-seiko",
-      "imageAlt": "Grand Seiko India online boutique homepage, featuring two silver Heritage Collection watches.",
-      "href": "https://grandseikoboutique.in/"
-    },
-    {
-      "name": "Seiko Watches",
-      "title": "Craft, made reliable",
-      "stack": "Shopify · Liquid · Theme development",
-      "focus": "Brand storefront",
-      "tags": "Watches · Shopify",
-      "image": "project-seiko",
-      "imageAlt": "Seiko India online store homepage, featuring a Prospex India Limited Edition dive watch with a tiger.",
-      "href": "https://seikowatches.co.in/"
+      "name": "Muck Boot",
+      "title": "One brand, three markets",
+      "stack": "Shopify · Liquid · Multi-store architecture",
+      "focus": "Footwear storefronts for the UK, EU and Germany",
+      "tags": "Footwear · Shopify",
+      "image": "project-muck-boot",
+      "imageAlt": "Muck Boot Company UK online store homepage, with a navy ankle boot among wrapped gifts and the Muck Boots Gift Guide 2026 headline.",
+      "href": "https://muckbootcompany.co.uk/"
     },
     {
       "name": "Vishal Mega Mart",
@@ -37,6 +27,16 @@
       "image": "project-vishal-mega-mart",
       "imageAlt": "Vishal Mega Mart online store homepage, with clothing, home and grocery categories and a festive gifts banner.",
       "href": "https://www.vishalmegamart.com/"
+    },
+    {
+      "name": "Novology",
+      "title": "A Shopify Plus flagship",
+      "stack": "Shopify Plus · Liquid · Team lead",
+      "focus": "Dermatologist-led skincare for Hindustan Unilever",
+      "tags": "Skincare · Shopify Plus",
+      "image": "project-novology",
+      "imageAlt": "Novology online store homepage, with a skincare banner and acne cleanser products under Shop by Concern.",
+      "href": "https://www.novology.com/"
     }
   ]
 }

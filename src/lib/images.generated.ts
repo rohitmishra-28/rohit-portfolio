@@ -238,7 +238,7 @@ export const images = {
       1200
     ]
   },
-  "project-grand-seiko": {
+  "project-muck-boot": {
     "width": 1000,
     "height": 990,
     "widths": [
@@ -247,7 +247,7 @@ export const images = {
       1000
     ]
   },
-  "project-seiko": {
+  "project-novology": {
     "width": 1000,
     "height": 990,
     "widths": [
