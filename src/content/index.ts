@@ -10,6 +10,7 @@ import footer from "../../content/footer.json";
 import hero from "../../content/hero.json";
 import journey from "../../content/journey.json";
 import philosophy from "../../content/philosophy.json";
+import services from "../../content/services.json";
 import processSteps from "../../content/process.json";
 import signature from "../../content/signature.json";
 import site from "../../content/site.json";
@@ -25,6 +26,7 @@ export const content = {
   journey,
   work,
   expertise,
+  services,
   philosophy,
   process: processSteps,
   signature,

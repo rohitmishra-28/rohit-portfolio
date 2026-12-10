@@ -143,6 +143,22 @@ export type ExpertiseContent = {
   }[];
 };
 
+export type ServicesContent = {
+  number: string;
+  marker: string;
+  /** Two lines: the headline, then the smaller subline. */
+  title: string[];
+  intro: string;
+  items: { title: string; body: string }[];
+  /** Line beside the call-to-action button. */
+  ctaNote: string;
+  /** Booking button label (shown when a booking API is set in Settings). */
+  ctaLabel: string;
+  toolkitLabel: string;
+  /** Tools by group; items separated with · (middle dot). */
+  toolkit: { group: string; items: string }[];
+};
+
 export type PhilosophyContent = {
   number: string;
   marker: string;
@@ -230,6 +246,7 @@ export type SiteContentMap = {
   journey: JourneyContent;
   work: WorkContent;
   expertise: ExpertiseContent;
+  services: ServicesContent;
   philosophy: PhilosophyContent;
   process: ProcessContent;
   signature: SignatureContent;

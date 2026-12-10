@@ -1,0 +1,45 @@
+{
+  "number": "04",
+  "marker": "Services",
+  "title": ["Ways I can help.", "From first launch to a faster, smarter store."],
+  "intro": "Hands-on Shopify engineering for brands and agencies, whether you’re starting fresh or improving a store that’s already selling.",
+  "items": [
+    {
+      "title": "Shopify store setup",
+      "body": "Launch a new Shopify or Shopify Plus store that’s set up properly from day one: theme, catalogue, payments, shipping, taxes and apps, ready to sell."
+    },
+    {
+      "title": "Custom Shopify theme development",
+      "body": "A theme built around your brand rather than a template, with sections your team can edit without a developer."
+    },
+    {
+      "title": "Landing page design and build",
+      "body": "Campaign and landing pages designed in Figma, then built to load fast and convert."
+    },
+    {
+      "title": "Speed and Core Web Vitals optimisation",
+      "body": "Faster pages, better Lighthouse scores and fewer visitors lost to slow loading."
+    },
+    {
+      "title": "CRO audit",
+      "body": "A page-by-page review of your store with a prioritised list of fixes that turn more visitors into customers."
+    },
+    {
+      "title": "Apps and third-party integrations",
+      "body": "Connect your store to the tools you run on: ERP, CRM, reviews, search, payments and marketing platforms."
+    },
+    {
+      "title": "AI for your store",
+      "body": "Practical AI where it pays off: generated product content, smarter search and shopping assistants, and support automation."
+    }
+  ],
+  "ctaNote": "Not sure which fits? Let’s talk it through.",
+  "ctaLabel": "Book a 15-min intro call",
+  "toolkitLabel": "Toolkit",
+  "toolkit": [
+    { "group": "Commerce", "items": "Shopify · Shopify Plus · Liquid · Checkout and apps" },
+    { "group": "Build", "items": "JavaScript · HTML · CSS" },
+    { "group": "AI", "items": "Generative AI · Prompt engineering · LLM integrations" },
+    { "group": "Workflow", "items": "Figma · Git · GitHub · Azure DevOps" }
+  ]
+}

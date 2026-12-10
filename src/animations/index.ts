@@ -7,6 +7,7 @@ import { heroAnimation } from "./hero";
 import { journeyAnimation } from "./journey";
 import { philosophyAnimation } from "./philosophy";
 import { processAnimation } from "./process";
+import { servicesAnimation } from "./services";
 import { signatureAnimation } from "./signature";
 import { workAnimation } from "./work";
 
@@ -19,6 +20,7 @@ export const animations = {
   journey: journeyAnimation,
   work: workAnimation,
   expertise: expertiseAnimation,
+  services: servicesAnimation,
   philosophy: philosophyAnimation,
   process: processAnimation,
   signature: signatureAnimation,

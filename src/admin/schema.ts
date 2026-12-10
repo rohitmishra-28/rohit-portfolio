@@ -338,6 +338,72 @@ export const sections: SectionDef[] = [
     ],
   },
   {
+    id: "services",
+    title: "Services",
+    description: "What clients can hire you for, and your toolkit.",
+    icon: "tools",
+    group: "sections",
+    anchor: "services",
+    cards: [
+      {
+        title: "Heading",
+        fields: [
+          sectionNumber,
+          { type: "text", key: "marker", label: "Section label" },
+          { type: "lines", key: "title", label: "Title", help: "Two lines: the headline, then the smaller subline.", min: 1, max: 2 },
+          { type: "text", key: "intro", label: "Introduction", multiline: true },
+        ],
+      },
+      {
+        title: "Services",
+        fields: [
+          {
+            type: "list",
+            key: "items",
+            label: "Services",
+            itemName: "service",
+            itemTitle: (s) => str(s.title) || "Untitled service",
+            min: 1,
+            max: 10,
+            blank: () => ({ title: "", body: "" }),
+            fields: [
+              { type: "text", key: "title", label: "Service" },
+              { type: "text", key: "body", label: "What the client gets", multiline: true },
+            ],
+          },
+        ],
+      },
+      {
+        title: "Call to action",
+        description: "The button books an intro call when a booking API is set in Settings; otherwise it links to Contact.",
+        fields: [
+          { type: "text", key: "ctaNote", label: "Line beside the button" },
+          { type: "text", key: "ctaLabel", label: "Button" },
+        ],
+      },
+      {
+        title: "Toolkit",
+        fields: [
+          { type: "text", key: "toolkitLabel", label: "Label" },
+          {
+            type: "list",
+            key: "toolkit",
+            label: "Groups",
+            itemName: "group",
+            itemTitle: (g) => str(g.group) || "Untitled group",
+            min: 1,
+            max: 8,
+            blank: () => ({ group: "", items: "" }),
+            fields: [
+              { type: "text", key: "group", label: "Group" },
+              { type: "text", key: "items", label: "Tools", help: "Separate with · (middle dot)." },
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
     id: "philosophy",
     title: "Engineering philosophy",
     description: "Statement and three principles.",
