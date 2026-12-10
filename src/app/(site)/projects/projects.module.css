@@ -157,6 +157,13 @@
   line-height: 1.4;
 }
 
+.closingNote {
+  max-width: 520px;
+  margin: var(--space-3) auto 0;
+  color: var(--color-soft-sage);
+  font-size: 15px;
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;

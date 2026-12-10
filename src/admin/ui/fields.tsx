@@ -196,6 +196,7 @@ const shortcuts = [
   { label: "Email", value: "site:email" },
   { label: "LinkedIn", value: "site:linkedin" },
   { label: "GitHub", value: "site:github" },
+  { label: "Intro call booking", value: "site:booking" },
 ];
 
 function describeLink(value: string): string | null {

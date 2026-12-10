@@ -26,6 +26,7 @@ export function GET() {
     `- [LinkedIn](${site.linkedin})`,
     `- [GitHub](${site.github})`,
     `- Email: ${site.email}`,
+    ...(site.booking.trim() ? [`- [Book a 15-minute intro call](${site.booking.trim()}) on Google Meet`] : []),
     "",
     "## Career",
     "",

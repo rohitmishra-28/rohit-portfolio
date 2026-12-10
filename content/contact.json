@@ -10,6 +10,8 @@
   "emailLabel": "Send me an email",
   "emailLabelMobile": "Get in touch",
   "resumeLabel": "Download résumé",
+  "bookingLabel": "Book a 15-min intro call",
+  "bookingNote": "A quick 15-minute call on Google Meet to get to know each other and talk about what you need.",
   "signoff": "Thoughtful engineering. Human connection.",
   "namaste": "Namaste",
   "video": "/video/contact-namaste.webm",

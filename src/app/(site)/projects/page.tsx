@@ -42,6 +42,7 @@ function SiteText({ label, href }: { label: string; href: string }) {
 export default function ProjectsPage() {
   const email = resolveLink("site:email", site);
   const resume = resolveLink("site:resume", site);
+  const booking = site.booking.trim() ? resolveLink("site:booking", site) : null;
   const total = clients.groups.reduce((n, g) => n + g.clients.length, 0);
 
   return (
@@ -106,8 +107,15 @@ export default function ProjectsPage() {
           <h2 id="projects-closing" className={styles.closingTitle}>
             {clients.closing}
           </h2>
+          {booking && <p className={styles.closingNote}>{contact.bookingNote}</p>}
           <div className={styles.actions}>
-            <a href={email.href} className={styles.primary}>
+            {booking && (
+              <a href={booking.href} target="_blank" rel="noreferrer" className={styles.primary}>
+                {contact.bookingLabel}
+                <span className="visually-hidden"> (opens Google Calendar in a new tab)</span>
+              </a>
+            )}
+            <a href={email.href} className={booking ? styles.secondary : styles.primary}>
               {contact.emailLabel}
             </a>
             <a href={resume.href} download={resume.download} className={styles.secondary}>

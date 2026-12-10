@@ -6,7 +6,7 @@
 
 /** A destination: "#section", "https://…", "mailto:…", "/file.pdf", or one
  * of the site shortcuts "site:resume", "site:email", "site:linkedin",
- * "site:github" (resolved from site settings, see links.ts). */
+ * "site:github", "site:booking" (resolved from site settings, see links.ts). */
 export type Href = string;
 
 export type Cta = { label: string; href: Href };
@@ -33,6 +33,9 @@ export type SiteContent = {
   emailSubject: string;
   linkedin: string;
   github: string;
+  /** Booking page for a 15-minute intro call (Google Calendar appointment
+   * schedule). Empty hides every booking button. */
+  booking: string;
   resume: string;
   resumeDownloadName: string;
   seoTitle: string;
@@ -177,6 +180,9 @@ export type ContactContent = {
   emailLabel: string;
   emailLabelMobile: string;
   resumeLabel: string;
+  bookingLabel: string;
+  /** Line under the contact buttons explaining the call. */
+  bookingNote: string;
   signoff: string;
   namaste: string;
   video: string;

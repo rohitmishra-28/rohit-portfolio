@@ -29,6 +29,8 @@ export function resolveLink(value: Href, site: SiteContent): ResolvedLink {
       return { href: site.linkedin, external: true, resume: false };
     case "site:github":
       return { href: site.github, external: true, resume: false };
+    case "site:booking":
+      return { href: site.booking, external: true, resume: false };
   }
   if (value.startsWith("/")) return { href: asset(value), external: false, resume: false };
   return { href: value, external: /^https?:\/\//.test(value), resume: false };

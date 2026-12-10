@@ -11,6 +11,7 @@ import styles from "./ContactSection.module.css";
 // different headlines and CTA order.
 export function ContactSection({ content, site }: { content: ContactContent; site: SiteContent }) {
   const resume = resolveLink("site:resume", site);
+  const booking = site.booking.trim() ? resolveLink("site:booking", site) : null;
 
   return (
     <AnimatedSection
@@ -59,7 +60,28 @@ export function ContactSection({ content, site }: { content: ContactContent; sit
             {orDesktop(content.copyMobile, content.copy)}
           </p>
 
-          <div className={styles.ctas}>
+          {/* With a booking page, the intro call leads and the others step back. */}
+          <div className={styles.ctas} data-booking={booking ? "" : undefined}>
+            {booking && (
+              <>
+                <a
+                  data-anim="action"
+                  href={booking.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={styles.booking}
+                >
+                  {content.bookingLabel}
+                  <span className={styles.bookingArrow} aria-hidden="true">
+                    →
+                  </span>
+                  <span className="visually-hidden"> (opens Google Calendar in a new tab)</span>
+                </a>
+                <p data-anim="action" className={styles.bookingNote}>
+                  {content.bookingNote}
+                </p>
+              </>
+            )}
             <a data-anim="action" href={mailtoHref(site)} className={styles.email}>
               <span className={styles.desktopOnly}>
                 <span aria-hidden="true">↗ </span>

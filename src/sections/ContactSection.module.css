@@ -108,8 +108,61 @@
 }
 
 .email:active,
-.resume:active {
+.resume:active,
+.booking:active {
   transform: translateY(1px);
+}
+
+/* Intro call: the lead button when a booking page is set. */
+.booking {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  padding-inline: 16px;
+  border: 1px solid var(--color-burnt-sienna);
+  background: var(--color-burnt-sienna);
+  color: var(--color-warm-ivory);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.booking:hover {
+  border-color: var(--color-terracotta);
+  background: var(--color-terracotta);
+}
+
+.bookingArrow {
+  font-size: 18px;
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.booking:hover .bookingArrow {
+  transform: translateX(3px);
+}
+
+.bookingNote {
+  margin: -4px 0 8px;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* Beside the intro call, email is a secondary (outlined) button too. */
+.ctas[data-booking] .email {
+  background: transparent;
+  color: var(--color-burnt-sienna);
+}
+
+.ctas[data-booking] .email:hover {
+  background: rgb(169 70 39 / 0.08);
 }
 
 .sign {
@@ -228,6 +281,41 @@
 
   .email:hover {
     border-color: #ad4a29;
+    background: rgb(173 74 41 / 0.08);
+  }
+
+  /* The intro call spans the row; email and résumé share the next one. */
+  .booking {
+    order: -2;
+    flex-basis: 100%;
+    min-height: 58px;
+    padding-inline: 22px;
+    border-color: #ad4a29;
+    border-radius: 2px;
+    background: #ad4a29;
+    color: #f5ebd6;
+    font-size: 13px;
+  }
+
+  .booking:hover {
+    border-color: var(--color-terracotta);
+    background: var(--color-terracotta);
+  }
+
+  .bookingNote {
+    order: -2;
+    flex-basis: 100%;
+    margin: -6px 0 6px;
+    color: #5c5c4d;
+    font-size: 14px;
+  }
+
+  .ctas[data-booking] .resume {
+    background: transparent;
+    color: #ad4a29;
+  }
+
+  .ctas[data-booking] .resume:hover {
     background: rgb(173 74 41 / 0.08);
   }
 
